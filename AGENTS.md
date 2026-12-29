@@ -101,5 +101,7 @@ code is wrong.
   This breaks on case-sensitive file systems.
 - The C# test `GenerateTOTP_currentTime_Test1` uses the current time and can fail
   in rare cases, when a new slot starts during the test.
-- `overrides.minimatch` in `JavaScript/package.json` works around
-  GHSA-g3hv-75wg-m249. Remove it once Mocha itself requires minimatch 11.
+- `overrides` in `JavaScript/package.json` lifts two packages above the versions
+  Mocha 12.0.3 asks for: `minimatch` (GHSA-g3hv-75wg-m249, GHSA-3924-r96c-gp9w)
+  and `glob` (GHSA-qxr8-q827-836c). Remove each one once Mocha itself requires
+  minimatch `^11.0.10` or glob `^14.0.6`.
