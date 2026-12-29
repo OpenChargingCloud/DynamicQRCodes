@@ -206,7 +206,7 @@
         if (!ValidityTime) ValidityTime  = 30;
         if (!TOTPLength)   TOTPLength    = 12;
         if (!Alphabet)     Alphabet      = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        if (!Timestamp)    Timestamp     = Date.now();
+        if (!Timestamp)    Timestamp     = Math.floor(Date.now() / 1000);
 
         SharedSecret = SharedSecret?.trim();
         Alphabet     = Alphabet?.    trim();
@@ -220,13 +220,17 @@
         if (new Set(Alphabet).size !== Alphabet.length) throw new Error("The given alphabet must not contain duplicate characters!");
         if (/\s/.test(Alphabet))                        throw new Error("The given alphabet must not contain any whitespace characters!");
 
+        // Unix time in seconds, or a date string. Date strings without a time zone are local time!
         var  currentUnixTime     = 0;
 
         if (typeof Timestamp === 'string')
-            currentUnixTime = Math.floor(new Date(Timestamp).getTime() / 1000) - new Date().getTimezoneOffset() * 60;
+            currentUnixTime = Math.floor(new Date(Timestamp).getTime() / 1000);
         else if (typeof Timestamp === 'number')
             currentUnixTime = Timestamp;
         else
+            throw new Error('Invalid timestamp format');
+
+        if (!Number.isFinite(currentUnixTime))
             throw new Error('Invalid timestamp format');
 
         const currentSlot        = BigInt(Math.floor(currentUnixTime / ValidityTime));

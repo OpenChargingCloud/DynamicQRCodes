@@ -48,7 +48,7 @@ document.getElementById('totpForm').addEventListener('submit', async function(ev
                            validityTime ? parseInt(validityTime) : undefined,
                            totpLength   ? parseInt(totpLength)   : undefined,
                            alphabet     ? alphabet               : undefined,
-                           timestamp    ? parseInt(timestamp)    : undefined
+                           timestamp
                        );
 
         document.getElementById('totpResult').textContent = JSON.stringify(result, null, 2);
